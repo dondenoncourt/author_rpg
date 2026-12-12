@@ -1,0 +1,7 @@
+[
+    {
+        "label": "Run Tests",
+        "type": "shell",
+        "command": "pytest"
+    }
+]
