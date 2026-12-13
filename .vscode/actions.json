@@ -1,7 +1,168 @@
 [
-    {
-        "label": "Run Tests",
-        "type": "shell",
-        "command": "pytest"
-    }
+  {
+    "name": "Create RPGLE Program",
+    "command": "CRTBNDRPG PGM(&CURLIB/&NAME) SRCSTMF('&RELATIVEPATH') OPTION(*EVENTF) DBGVIEW(*SOURCE) TGTCCSID(*JOB)",
+    "deployFirst": true,
+    "environment": "ile",
+    "extensions": [
+      "RPGLE"
+    ]
+  },
+  {
+    "name": "Create RPGLE Module",
+    "command": "CRTRPGMOD MODULE(&CURLIB/&NAME) SRCSTMF('&RELATIVEPATH') OPTION(*EVENTF) DBGVIEW(*SOURCE) TGTCCSID(*JOB)",
+    "deployFirst": true,
+    "environment": "ile",
+    "extensions": [
+      "RPGLE"
+    ]
+  },
+  {
+    "name": "Create My SQLRPGLE Program",
+    "command": "CRTSQLRPGI OBJ(&CURLIB/&NAME)  COMPILEOPT('TGTCCSID(*JOB)') SRCSTMF('&RELATIVEPATH') OPTION(*EVENTF) DBGVIEW(*SOURCE) CLOSQLCSR(*ENDMOD) CVTCCSID(*JOB) RPGPPOPT(*LVL2)",
+    "deployFirst": true,
+    "environment": "ile",
+    "extensions": [
+      "SQLRPGLE"
+    ]
+  },
+  {
+    "name": "Create SQLRPGLE Module",
+    "command": "CRTSQLRPGI OBJ(&CURLIB/&NAME) COMPILEOPT('TGTCCSID(*JOB)') SRCSTMF('&RELATIVEPATH') OBJTYPE(*MODULE) OPTION(*EVENTF) DBGVIEW(*SOURCE) CLOSQLCSR(*ENDMOD) CVTCCSID(*JOB) RPGPPOPT(*LVL2)",
+    "deployFirst": true,
+    "environment": "ile",
+    "extensions": [
+      "SQLRPGLE"
+    ]
+  },
+  {
+    "name": "Create Bound COBOL Program",
+    "command": "CRTBNDCBL PGM(&CURLIB/&NAME) SRCSTMF('&RELATIVEPATH') OPTION(*EVENTF) DBGVIEW(*SOURCE) TGTCCSID(*JOB)",
+    "deployFirst": true,
+    "environment": "ile",
+    "extensions": [
+      "CBLLE",
+      "CBL"
+    ]
+  },
+  {
+    "name": "Create COBOL Module",
+    "command": "CRTCBLMOD MODULE(&CURLIB/&NAME) SRCSTMF('&RELATIVEPATH') OPTION(*EVENTF) DBGVIEW(*SOURCE) TGTCCSID(*JOB)",
+    "deployFirst": true,
+    "environment": "ile",
+    "extensions": [
+      "CBLLE",
+      "CBL"
+    ]
+  },
+  {
+    "name": "Create COBOL Program (SQL)",
+    "command": "CRTSQLCBLI OBJ(&CURLIB/&NAME) SRCSTMF('&RELATIVEPATH') OBJTYPE(*PGM) OPTION(*EVENTF) DBGVIEW(*SOURCE) CLOSQLCSR(*ENDMOD) CVTCCSID(*JOB) TOSRCFILE(&CURLIB/QSQLTEMP)",
+    "deployFirst": true,
+    "environment": "ile",
+    "extensions": [
+      "SQLCBL",
+      "SQLCBBLE",
+      "SQLCBLLE",
+      "COB",
+      "CBLLE",
+      "CBL",
+      "CBBLE"
+    ]
+  },
+  {
+    "name": "Create COBOL Module (SQL)",
+    "command": "CRTSQLCBLI OBJ(&CURLIB/&NAME) SRCSTMF('&RELATIVEPATH') OBJTYPE(*MODULE) OPTION(*EVENTF) DBGVIEW(*SOURCE) CLOSQLCSR(*ENDMOD) CVTCCSID(*JOB) TOSRCFILE(&CURLIB/QSQLTEMP)",
+    "deployFirst": true,
+    "environment": "ile",
+    "extensions": [
+      "SQLCBL",
+      "SQLCBBLE",
+      "SQLCBLLE",
+      "COB",
+      "CBLLE",
+      "CBL",
+      "CBBLE"
+    ]
+  },
+  {
+    "extensions": [
+      "cmd"
+    ],
+    "name": "Create Command",
+    "command": "CRTCMD CMD(&CURLIB/&NAME) PGM(&CURLIB/&NAME) SRCSTMF('&RELATIVEPATH') OPTION(*EVENTF)",
+    "deployFirst": true,
+    "environment": "ile"
+  },
+  {
+    "extensions": [
+      "SQL",
+      "TABLE",
+      "VIEW",
+      "SQLPRC",
+      "SQLUDF",
+      "SQLUDT",
+      "SQLTRG",
+      "SQLALIAS",
+      "SQLSEQ"
+    ],
+    "name": "Run SQL Statements (RUNSQLSTM)",
+    "command": "RUNSQLSTM SRCSTMF('&FULLPATH') COMMIT(*NONE) NAMING(*SQL)",
+    "deployFirst": true,
+    "environment": "ile"
+  },
+  {
+    "name": "Create Physical File",
+    "command": "CRTPF FILE(&CURLIB/&NAME) SRCFILE(&SRCFILE) SIZE(*NOMAX) MAXMBRS(1) OPTION(*EVENTF)",
+    "deployFirst": true,
+    "environment": "ile",
+    "extensions": [
+      "PF"
+    ]
+  },
+  {
+    "name": "Create Logical File",
+    "command": "CRTLF FILE(&CURLIB/&NAME) SRCFILE(&SRCFILE) OPTION(*EVENTF)",
+    "deployFirst": true,
+    "environment": "ile",
+    "extensions": [
+      "LF"
+    ]
+  },
+  {
+    "name": "Create Display File",
+    "command": "CRTDSPF FILE(&CURLIB/&NAME) SRCFILE(&SRCFILE) RSTDSP(*NO) OPTION(*EVENTF)",
+    "deployFirst": true,
+    "environment": "ile",
+    "extensions": [
+      "DSPF"
+    ]
+  },
+  {
+    "name": "Create Printer File",
+    "command": "CRTPRTF FILE(&CURLIB/&NAME) SRCFILE(&SRCFILE) OPTION(*EVENTF)",
+    "deployFirst": true,
+    "environment": "ile",
+    "extensions": [
+      "PRTF"
+    ]
+  },
+  {
+    "extensions": [
+      "GLOBAL"
+    ],
+    "name": "Create Service Program (CRTSRVPGM EXPORT(*ALL))",
+    "command": "CRTSRVPGM SRVPGM(&CURLIB/&NAME) EXPORT(*ALL) BNDSRVPGM(*NONE) BNDDIR(*NONE) ACTGRP(*CALLER)",
+    "environment": "ile"
+  },
+  {
+    "extensions": [
+      "BND",
+      "BINDER"
+    ],
+    "deployFirst": true,
+    "name": "Create Service Program (CRTSRVPGM with source)",
+    "command": "CRTSRVPGM SRVPGM(&CURLIB/&NAME) SRCSTMF('&RELATIVEPATH') BNDSRVPGM(*NONE) BNDDIR(*NONE) ACTGRP(*CALLER)",
+    "environment": "ile"
+  }
 ]
